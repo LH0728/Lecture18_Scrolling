@@ -10,11 +10,13 @@ class Ball:
     def __init__(self, x = None, y = None):
         if Ball.image == None:
             Ball.image = load_image('ball21x21.png')
-        self.x = x if x else random.randint(100, common.court.cw)
-        self.y = y if y else random.randint(100, common.court.ch)
+        self.x = x if x else random.randint(50, 1800)
+        self.y = y if y else random.randint(50, 1200)
 
     def draw(self):
-        self.image.draw(self.x, self.y)
+        sx = self.x - common.court.window_left
+        sy = self.y - common.court.window_bottom
+        self.image.draw(sx, sy)
         #draw_rectangle(*self.get_bb())
 
     def update(self):
